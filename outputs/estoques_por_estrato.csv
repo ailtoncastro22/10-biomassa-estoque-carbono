@@ -1,0 +1,5 @@
+estrato,n_parcelas,agb_mg_ha,co2e_t_ha,desvio,semi_ic,incerteza_pct,area_ha,estoque_mt_co2e,estoque_conservador_mt
+Floresta densa,20,329.63,778.24,96.55,37.33,4.8,29641.0,23.07,21.96
+Floresta aberta,15,227.42,536.94,89.12,40.53,7.55,20496.0,11.01,10.17
+Vegetação secundária,10,87.46,206.5,23.49,13.62,6.6,13132.0,2.71,2.53
+Total,45,,,,,3.58,63269.0,36.78,35.47
