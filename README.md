@@ -4,6 +4,11 @@ Cálculo do **estoque de carbono (tCO₂e)** de uma área florestal na Amazônia
 
 ![Mapas de biomassa](outputs/mapa_biomassa.png)
 
+## 🖥️ Demo interativa
+**[Abrir a demo →](https://ailtoncastro22.github.io/demos/carbono.html)**: mapa de biomassa com leitura de pixel por clique, parcelas do inventário e calculadora de estoque com IC de 90%.
+
+Para gerar localmente: `python src/painel_web.py` cria [`outputs/painel_carbono.html`](outputs/painel_carbono.html), um HTML autocontido que abre direto no navegador.
+
 ## 🎯 Problema
 Mapas globais de biomassa feitos por satélite cobrem tudo, mas **erram de forma sistemática**: superestimam áreas de pouca biomassa e "saturam" em florestas densas. O inventário de campo é preciso, mas só mede pontos. A pergunta é: **quanto carbono existe na área, com que incerteza, e quanto dá para confiar no mapa?**
 
