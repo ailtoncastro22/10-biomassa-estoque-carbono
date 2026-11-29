@@ -23,6 +23,9 @@ from rasterio.features import rasterize
 from scipy import stats
 from scipy.optimize import curve_fit
 
+import cartografia as carto
+import estilo
+
 RAIZ = Path(__file__).resolve().parents[1]
 DATA, OUT = RAIZ / "data", RAIZ / "outputs"
 RAZAO_RAIZ = 0.37        # raiz:parte aérea, floresta tropical úmida (IPCC 2006, vol. 4, tab. 4.4)
@@ -122,15 +125,24 @@ def figuras(arv, modelos, p, tab, val, mapa, calibrado, perfil, estratos):
         ax.scatter(p["x_utm"], p["y_utm"], c=p["agb_mg_ha"], cmap="YlGn", vmin=0, vmax=420, edgecolor="#c0392b",
                    s=38, linewidth=1.2, label="Parcelas (cor = biomassa medida)")
         ax.set_title(titulo, loc="left")
-        ax.set_axis_off()
-        ax.plot([ext[0] + 1500, ext[0] + 6500], [ext[2] + 1200] * 2, color="black", lw=3)
-        ax.text(ext[0] + 4000, ext[2] + 1800, "5 km", ha="center", fontsize=8,
-                bbox={"fc": "white", "alpha": 0.7, "lw": 0, "pad": 1})
-    axs[0].legend(loc="upper right", fontsize=8)
+        ax.set_xticks([])
+        ax.set_yticks([])
+        ax.grid(False)
+        for lado in ax.spines.values():
+            lado.set_visible(True)
+            lado.set_color(carto.TINTA)
+        carto.barra_escala(ax)
+    axs[0].legend(loc="upper left", fontsize=8, frameon=True, framealpha=0.9)
     fig.colorbar(im, ax=axs, shrink=0.8, label="Biomassa acima do solo (Mg/ha)")
+    fig.text(0.01, -0.02, "SIRGAS 2000 / UTM · contornos: estratos florestais · dados sintéticos para portfólio",
+             fontsize=8, color="#666")
+    fig.canvas.draw()
+    for ax in axs:
+        carto.norte(fig, ax, 0.11)
     fig.savefig(OUT / "mapa_biomassa.png", dpi=130, bbox_inches="tight")
     plt.close(fig)
 
+    estilo.aplicar()
     fig, axs = plt.subplots(1, 3, figsize=(16, 4.8))
     d = np.linspace(10, arv["dap_cm"].max(), 200)
     medidas = arv[arv["altura_origem"] == "medida"]
@@ -144,7 +156,7 @@ def figuras(arv, modelos, p, tab, val, mapa, calibrado, perfil, estratos):
     lim = [0, max(p["agb_mg_ha"].max(), p["agb_mapa"].max()) * 1.08]
     axs[1].plot(lim, lim, color="#999", ls="--", lw=1, label="1:1")
     axs[1].scatter(p["agb_mapa"], p["agb_mg_ha"], color="#e67e22", s=22,
-                   label=f"Bruto · RMSE {val['bruto']['rmse']:.0f} · viés {val['bruto']['vies']:+.0f}")
+                   label=f"Bruto · RMSE {val['bruto']['rmse']:.0f} · viés {val['bruto']['vies']:+.0f}", edgecolor="white", linewidth=0.4)
     axs[1].scatter(p["agb_calibrado_loo"], p["agb_mg_ha"], color="#1b5e20", s=22,
                    label=f"Calibrado (LOO) · RMSE {val['calibrado']['rmse']:.0f} · viés {val['calibrado']['vies']:+.0f}")
     axs[1].set(xlim=lim, ylim=lim, title="Mapa × parcelas (Mg/ha)", xlabel="Estimado pelo mapa", ylabel="Medido em campo")
@@ -153,11 +165,10 @@ def figuras(arv, modelos, p, tab, val, mapa, calibrado, perfil, estratos):
     est = tab.drop(index="Total")
     axs[2].bar(est.index, est["co2e_t_ha"], yerr=est["semi_ic"], capsize=6, color=[CORES[e] for e in est.index])
     for i, (v, inc) in enumerate(zip(est["co2e_t_ha"], est["incerteza_pct"])):
-        axs[2].text(i, v * 0.5, f"{v:.0f}\n±{inc:.1f}%", ha="center", color="white", fontweight="bold")
+        axs[2].text(i, v * 0.5, f"{v:.0f}\n±{estilo.numero(inc, 1)}%", ha="center", color="white", fontweight="bold")
     axs[2].set(title=f"Estoque por hectare (tCO₂e/ha, IC {CONFIANCA:.0%})", ylabel="tCO₂e/ha")
     axs[2].tick_params(axis="x", labelsize=8)
-    for ax in axs:
-        ax.spines[["top", "right"]].set_visible(False)
+    axs[2].grid(axis="x", visible=False)
     fig.tight_layout()
     fig.savefig(OUT / "validacao_estoques.png", dpi=130)
     plt.close(fig)
