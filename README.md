@@ -9,7 +9,7 @@ Cálculo do **estoque de carbono (tCO₂e)** de uma área florestal na Amazônia
 
 Para gerar localmente: `python src/painel_web.py` cria [`outputs/painel_carbono.html`](outputs/painel_carbono.html), um HTML autocontido que abre direto no navegador.
 
-## 🎯 Problema
+## 🎯 Desafio
 Mapas globais de biomassa feitos por satélite cobrem tudo, mas **erram de forma sistemática**: superestimam áreas de pouca biomassa e "saturam" em florestas densas. O inventário de campo é preciso, mas só mede pontos. A pergunta é: **quanto carbono existe na área, com que incerteza, e quanto dá para confiar no mapa?**
 
 ## ⚙️ Método
