@@ -1,5 +1,7 @@
 # 🌲 Biomassa e Estoque de Carbono: Inventário Florestal + Sensoriamento Remoto
 
+🇧🇷 Português · [🇺🇸 English](README.en.md)
+
 Cálculo do **estoque de carbono (tCO₂e)** de uma área florestal na Amazônia a partir de **45 parcelas de inventário** (5 mil árvores), com incerteza por estrato. Inclui também a **validação e calibração de um mapa de biomassa de satélite**: o tipo de análise que embasa projetos de carbono florestal (REDD+, ARR) e relatórios de emissões.
 
 ![Mapas de biomassa](outputs/mapa_biomassa.png)
