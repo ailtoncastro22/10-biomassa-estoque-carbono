@@ -7,7 +7,7 @@ Calculation of the **carbon stock (tCO₂e)** of a forest area in the Amazon fro
 ![Biomass maps](outputs/mapa_biomassa.png)
 
 ## 🖥️ Interactive demo
-**[Open the demo →](https://ailtoncastro22.github.io/demos/carbono.html)** (interface in Portuguese): biomass map with pixel readout on click, inventory plots and a stock calculator with a 90% confidence interval.
+**[Open the demo →](https://ailtoncastro22.github.io/demos/carbono.html?lang=en)** (in English, with a PT/EN switch): biomass map with pixel readout on click, inventory plots and a stock calculator with a 90% confidence interval.
 
 To build it locally: `python src/painel_web.py` creates [`outputs/painel_carbono.html`](outputs/painel_carbono.html), a self-contained HTML file that opens straight in the browser.
 
@@ -76,4 +76,4 @@ python src/calcular.py
 ## 🛠️ Technologies
 Python · rasterio · GeoPandas · SciPy (model fitting, statistics) · NumPy · Matplotlib · forest inventory · remote sensing
 
-> The maps, charts and code are in Portuguese, the language of the original audience; this page summarizes the project in English.
+> The code and the static charts and maps are in Portuguese, the language of the original audience; the interactive demo can be switched to English, and this page summarizes the project in English.
